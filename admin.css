@@ -150,7 +150,10 @@ body.бараан .admin-cat-row { background:#241a14; border-color:#4a352c; }
 
 .admin-back-btn::after { display:none; }
 
-.admin-settings-grid { display:flex; flex-direction:column; gap:10px; max-width:860px; margin:0 auto; }
+.admin-settings-grid { display:flex; flex-direction:column; gap:10px; max-width:860px; margin:0 auto; background:#1e293b; border-radius:16px; padding:14px; }
+
+/* Шинэ номын мэдээллийн форм (adminNomForm) товчнууд — илүү дугуйлсан */
+#adminNomForm .tohirgoo-tovchnuud button { border-radius:22px; }
 @media (min-width:701px) { .admin-tohirgoo-bar { padding:16px 22px; } }
 
 .admin-setting-card { display:flex; align-items:center; gap:14px; background:#fff; border:2px solid #ead9c8; border-radius:14px; padding:14px 16px; text-align:left; width:100%; box-shadow:0 2px 8px rgba(194,65,12,.08); }
@@ -170,6 +173,8 @@ body.бараан .admin-cat-row { background:#241a14; border-color:#4a352c; }
 .admin-sec-back { margin-bottom:10px; }
 
 body.бараан .admin-setting-card { background:#33261d; border-color:#4a352c; }
+
+body.бараан .admin-settings-grid { background:#0f172a; }
 
 body.бараан .asc-text strong { color:#f0e2d3; }
 

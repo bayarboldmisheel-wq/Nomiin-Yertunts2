@@ -1,0 +1,13 @@
+{
+  "name": "nomiin-yertunts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Номын Ертөнц — номын онлайн дэлгүүр (Node.js сервер + статик фронт)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

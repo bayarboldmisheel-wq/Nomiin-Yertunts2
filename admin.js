@@ -103,7 +103,7 @@ function админПрофайлЗурах() {
   let хэрэглэгчТоо = 0;
   try {
  const х = JSON.parse(localStorage.getItem("hereglegchid") || "[]");
- if (Array.isArray(х)) хэрэглэгчТоо = х.length;
+ if (Array.isArray(х)) хэрэглэгчТоо = х.filter(х => х && х.мэйл !== АДМИН.мэйл && х.role !== "admin").length;
  } catch (e) {
 }  const ажилЭхэлсэн = п.ажилЭхэлсэн || "2025-10-20";
   let ажилласанЖил = "—";
@@ -112,7 +112,7 @@ function админПрофайлЗурах() {
     if (!isNaN(эхлэх.getTime())) {      const одоо = new Date();      let жил = одоо.getFullYear() - эхлэх.getFullYear();      const сарӨдөр = (одоо.getMonth() * 100 + одоо.getDate()) - (эхлэх.getMonth() * 100 + эхлэх.getDate());      if (сарӨдөр < 0) жил--;      ажилласанЖил = Math.max(0, жил) + " жил";    }  } catch (e) {
 }  const стат = профайлСтатистик();
   const огнооТекст = "2025-10-20";
-  эл.innerHTML = '<div class="mp-wrap">' +    '<div class="mp-card"><div class="mp-top"><span class="mp-avatar">А</span>' +    '<div class="mp-name-row"><div class="mp-name">' + htmlЭскейп(п.нэр) + '</div>' +    '<div class="mp-role">Администратор</div>' +    '<div class="mp-comment">Бичсэн сэтгэгдэл: ' + стат.сэтгэгдэл + '</div></div>' +    '<button type="button" class="mp-edit saaral" data-mp="edit">Засах</button></div>' +    '<div class="mp-stats">' +    '<div class="mp-stat"><strong>' + htmlЭскейп(ажилласанЖил) + '</strong><span>Ажилласан жил</span></div>' +    '<div class="mp-stat"><strong>' + htmlЭскейп(п.албан || "Админ") + '</strong><span>Албан тушаал</span></div>' +    '<div class="mp-stat" data-mp-stat="reviews"><strong>' + стат.сэтгэгдэл + '</strong><span>Бичсэн сэтгэгдэл</span></div>' +    '<div class="mp-stat"><strong>' + хэрэглэгчТоо + '</strong><span>Хэрэглэгчид</span></div>' +    '</div><div class="mp-stat-detail" id="mpStatDetail" style="display:none;"></div></div>' +    '<div class="mp-info-card"><div class="mp-info-title">Админ мэдээлэл</div>' +    '<div class="mp-info-row"><span class="mp-info-label">Нэр</span><span class="mp-info-value">' + htmlЭскейп(п.нэр) + '</span></div>' +    '<div class="mp-info-row"><span class="mp-info-label">Албан тушаал</span><span class="mp-info-value">' + htmlЭскейп(п.албан || "Админ") + '</span></div>' +    '<div class="mp-info-row"><span class="mp-info-label">И-мэйл</span><span class="mp-info-value">' + htmlЭскейп(п.мэйл) + '</span></div>' +    '<div class="mp-info-row"><span class="mp-info-label">Утас</span><span class="mp-info-value">' + htmlЭскейп(п.утас || "+976 9X XXX XXX") + '</span></div>' +    '<div class="mp-info-row"><span class="mp-info-label">Бүртгүүлсэн огноо</span><span class="mp-info-value">' + htmlЭскейп(огнооТекст) + '</span></div>' +    '</div>' +    '<button type="button" class="mp-exit-btn" data-mp="logout">Гарах</button>' +    '<button type="button" class="mp-admin-btn" data-mp="settings">Админ тохиргоо</button>' +    '</div>' +    '<div class="mp-edit-form" id="mpEditForm" style="display:none;"></div>';
+  эл.innerHTML = '<div class="mp-wrap">' +    '<div class="mp-card"><div class="mp-top"><span class="mp-avatar">А</span>' +    '<div class="mp-name-row"><div class="mp-name">' + htmlЭскейп(п.нэр) + '</div>' +    '<div class="mp-role">Администратор</div>' +    '<div class="mp-comment">Бичсэн сэтгэгдэл: ' + стат.сэтгэгдэл + '</div></div>' +    '<button type="button" class="mp-edit saaral" data-mp="edit">Засах</button></div>' +    '<div class="mp-stats">' +    '<div class="mp-stat"><strong>' + htmlЭскейп(ажилласанЖил) + '</strong><span>Ажилласан жил</span></div>' +    '<div class="mp-stat"><strong>' + htmlЭскейп(п.албан || "Админ") + '</strong><span>Албан тушаал</span></div>' +    '<div class="mp-stat" data-mp-stat="reviews"><strong>' + стат.сэтгэгдэл + '</strong><span>Бичсэн сэтгэгдэл</span></div>' +    '<div class="mp-stat"><strong>' + хэрэглэгчТоо + '</strong><span>Хэрэглэгчид</span></div>' +    '</div><div class="mp-stat-detail" id="mpStatDetail" style="display:none;"></div></div>' +    '<div class="mp-info-card"><div class="mp-info-title">Админ мэдээлэл</div>' +    '<div class="mp-info-row"><span class="mp-info-label">Нэр</span><span class="mp-info-value">' + htmlЭскейп(п.нэр) + '</span></div>' +    '<div class="mp-info-row"><span class="mp-info-label">Албан тушаал</span><span class="mp-info-value">' + htmlЭскейп(п.албан || "Админ") + '</span></div>' +    '<div class="mp-info-row"><span class="mp-info-label">И-мэйл</span><span class="mp-info-value">' + htmlЭскейп(п.мэйл) + '</span></div>' +    '<div class="mp-info-row"><span class="mp-info-label">Утас</span><span class="mp-info-value">' + htmlЭскейп(п.утас || "+976 9X XXX XXX") + '</span></div>' +    '<div class="mp-info-row"><span class="mp-info-label">Бүртгүүлсэн огноо</span><span class="mp-info-value">' + htmlЭскейп(огнооТекст) + '</span></div>' +    '</div>' +    '<button type="button" class="mp-admin-btn" data-mp="settings">Админ тохиргоо</button>' +    '</div>' +    '<div class="mp-edit-form" id="mpEditForm" style="display:none;"></div>';
   const форм = document.getElementById("adminProfailForm");
   if (форм) {
     const н = document.getElementById("apNer");
@@ -208,7 +208,7 @@ function номТалбарХадгалах(ном, талбарууд) {
  else түлхүүрүүд.push("c" + ном.id);
     if (ном.uid) түлхүүрүүд.push(ном.uid);
     түлхүүрүүд.forEach(к => { зассан[к] = Object.assign(зассан[к] || {}, талбарууд); });
-    try { localStorage.setItem("bookEdit", JSON.stringify(зассан)); } catch (e) {}    try { ном.image = хавтасЗурах(ном.title, ном.author, ном.category, ном.өнгө1, ном.өнгө2, ном.id % 4); } catch (e) {}  } catch (e) {
+    try { localStorage.setItem("bookEdit", JSON.stringify(зассан)); } catch (e) {}    try { ном.image = талбарууд.image || номЗураг(ном.title) || хавтасЗурах(ном.title, ном.author, ном.category, ном.өнгө1, ном.өнгө2, ном.id % 4); } catch (e) {}  } catch (e) {
 }}
 function зохиолчСтатАвах() {
   const багц = {
@@ -269,6 +269,13 @@ function зохиолчСаналуудДүүргэх() {
   эл.innerHTML = Object.keys(зохиолчСтатАвах()).sort((a, b) => a.localeCompare(b, "mn"))
     .map(з => '<option value="' + htmlЭскейп(з) + '">').join("");
 }
+// Зохиолчийн сэдэв/ангилалын сонголтын боттом маркап
+function зохиолчСонголтHtml(төрөл, сонгосон) {
+  const ж = төрөл === "topic"
+    ? ["Амьдрал", "Хайр", "Түүх", "Философи", "Эрүүл мэнд", "Сэтгэл зүй", "Нийгэм", "Өөрийгөө хөгжүүлэх", "Адал явдал", "Намтар"]
+    : ["Уран зохиол", "Түүх", "Философи", "Эрүүл мэнд", "Ерөнхий боловсрол"];
+  return '<option value="">—Сонгохгүй—</option>' + ж.map(х => '<option value="' + htmlЭскейп(х) + '"' + (х === сонгосон ? " selected" : "") + '>' + htmlЭскейп(х) + '</option>').join("");
+}
 
 let засажБуйЗохиолч = null;
 function админЗохиолчЗурах() {
@@ -290,6 +297,8 @@ function админЗохиолчЗурах() {
         '<input type="text" id="adminZohiolchEditInput" maxlength="60" value="' + htmlЭскейп(нэр) + '" style="flex:1;">' +
         '<input type="text" id="adminZohiolchEditImage" placeholder="Зураг URL" value="' + htmlЭскейп(и.zurag || "") + '" style="flex:1;max-width:200px;">' +
         '<textarea id="adminZohiolchEditBio" placeholder="Намтар/Танилцуулга" rows="2" style="flex:1;min-width:200px;">' + htmlЭскейп(и.bio || "") + '</textarea>' +
+        '<select id="adminZohiolchEditTopic" title="Сэдэв" style="max-width:150px;">' + зохиолчСонголтHtml("topic", и.sedev) + '</select>' +
+        '<select id="adminZohiolchEditAngilal" title="Ангилал" style="max-width:150px;">' + зохиолчСонголтHtml("angilal", и.angilal) + '</select>' +
         '<button type="button" data-zoh-save="' + htmlЭскейп(нэр) + '">Хадгалах</button>' +
         '<button type="button" data-zoh-cancel class="saaral">Болих</button></div>';
     }
@@ -297,6 +306,8 @@ function админЗохиолчЗурах() {
       зураг +
       '<span class="k-ner" style="flex:1;">' + htmlЭскейп(нэр) + '</span>' +
       '<span class="k-too">' + тоо + ' ном</span>' +
+      (и.sedev ? '<span class="k-bio">🧭 ' + htmlЭскейп(и.sedev) + '</span>' : '') +
+      (и.angilal ? '<span class="k-bio">📚 ' + htmlЭскейп(и.angilal) + '</span>' : '') +
       (и.bio ? '<span class="k-bio" style="color:#8a6d5b;font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + htmlЭскейп(и.bio.slice(0, 80)) + '...</span>' : '') +
       '<button type="button" data-zoh-edit="' + htmlЭскейп(нэр) + '" class="saaral">Засах</button>' +
       '<button type="button" data-zoh-del="' + htmlЭскейп(нэр) + '" class="saaral">Устгах</button></div>';
@@ -334,9 +345,10 @@ function зохиолчНэрСолих(хуучин, шинэ) {
   return тоо;
 }
 // Зохиолч мэдээлэл засах (зураг, намтар)
-function зохиолчМэдээлэлЗасах(нэр, зураг, намтар) {
+function зохиолчМэдээлэлЗасах(нэр, зураг, намтар, сэдэв, ангилал) {
   const инфо = зохиолчМэдээлэлАвах();
-  инфо[нэр] = { zurag: зураг || "", bio: намтар || "" };
+  const хуучинИ = инфо[нэр] || {};
+  инфо[нэр] = { zurag: зураг || "", bio: намтар || "", sedev: (сэдэв === undefined ? (хуучинИ.sedev || "") : String(сэдэв || "").trim().slice(0, 40)), angilal: (ангилал === undefined ? (хуучинИ.angilal || "") : String(ангилал || "").trim().slice(0, 40)) };
   зохиолчМэдээлэлХадгалах(инфо);
   // зохиолч танилцуулга объектод хадгалах
   if (намтар && window.зохиолчТанилцуулга) {
@@ -425,6 +437,7 @@ function админЗурах() {
   }  админХэрэглэгчЗурах(бүх);  const хайлтНом = document.getElementById("adminNomHailt");
   админНомЗурах(хайлтНом ? хайлтНом.value : "");
   админЗурвасЗурах();
+  try { админБэлэгКодЗурах(); админБэлэгЗарЗамуудШинэчлэх(); } catch (e) {}
   const бб = window.НомАвах(захиалгатУнших("adminBest", null));
   const бо = document.getElementById("adminBestOdoo");
   if (бо) бо.textContent = бб ? бб.title + " — " + бб.author : "—";
@@ -462,8 +475,8 @@ function админХэрэглэгчЗурах(бүхЗахиалга) {
   try {
  хэрэглэгчид = JSON.parse(localStorage.getItem("hereglegchid") || "[]");
  } catch (e) {
-}  const хт = document.getElementById("adminUserToo");
-  if (хт) хт.textContent = хэрэглэгчид.length;
+}  try { if (Array.isArray(хэрэглэгчид)) хэрэглэгчид = хэрэглэгчид.filter(х => х && х.мэйл !== АДМИН.мэйл && х.role !== "admin"); } catch (e) {}  const хт = document.getElementById("adminUserToo");
+  if (хт) { try { хэрэглэгчид = (Array.isArray(хэрэглэгчид) ? хэрэглэгчид : []).filter(х => х && х.мэйл !== АДМИН.мэйл && х.role !== "admin"); } catch (e) {} хт.textContent = хэрэглэгчид.length; }
   const ул = document.getElementById("adminUserList");
   if (!ул) return;
   const хайлтЭл = document.getElementById("adminUserHailt");
@@ -716,7 +729,7 @@ const админФорм = document.getElementById("adminNomForm");  if (адм�
 const anCancelBtn = document.getElementById("anCancelBtn");  if (anCancelBtn) anCancelBtn.addEventListener("click", () => {    const форм = document.getElementById("adminNomForm");    if (форм) { форм.reset(); }    const cancelBtn = document.getElementById("anCancelBtn"); if (cancelBtn) cancelBtn.style.display = "none";    const saveBtn = document.getElementById("anSaveBtn"); if (saveBtn) saveBtn.textContent = "Ном нэмэх";    const idInput = document.getElementById("anEditId"); if (idInput) idInput.value = "";  });  // Preview зураг номын формын
 const anImage = document.getElementById("anImage");  if (anImage) anImage.addEventListener("input", () => {    const preview = document.getElementById("anImagePreview");    if (preview) {      const url = anImage.value.trim();      if (url) {        preview.innerHTML = '<img src="' + url + '" alt="Preview" style="max-width:200px;max-height:280px;border-radius:8px;border:2px solid #fed7aa;">';        preview.style.display = "block";      } else {        preview.style.display = "none";        preview.innerHTML = "";      }    }  });  on("adminNomHailt", "input", э => админНомЗурах(э.target.value));  const админНомЖагс = document.getElementById("adminNomList");  if (админНомЖагс) админНомЖагс.addEventListener("click", э => {    const б = э.target.closest("[data-abtn]");    if (!б) return;    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const id = Number(б.dataset.aid);    const н = window.НомАвах(id);    if (!н) return;    const үйлдэл = б.dataset.abtn;    if (үйлдэл === "ustgah") { номУстгах(id); return; }    if (үйлдэл === "edit") {      // Формыг засах режимд оруулах
         const форм = document.getElementById("adminNomForm");        if (!форм) return;        document.getElementById("anEditId").value = id;        document.getElementById("anTitle").value = н.title;        document.getElementById("anAuthor").value = н.author;        document.getElementById("anPrice").value = н.price;        document.getElementById("anCategory").value = н.category;        document.getElementById("anTopic").value = н.topic;        document.getElementById("anLang").value = н.language || "Монгол хэл";        document.getElementById("anStock").value = н.stock;        document.getElementById("anPages").value = н.pages;        document.getElementById("anYear").value = н.year;        document.getElementById("anAge").value = н.age;        document.getElementById("anImage").value = н.image || "";        document.getElementById("anDesc").value = н.description || "";        // Preview
-        const preview = document.getElementById("anImagePreview");        if (preview && н.image) {          preview.innerHTML = '<img src="' + н.image + '" alt="Preview" style="max-width:200px;max-height:280px;border-radius:8px;border:2px solid #fed7aa;">';          preview.style.display = "block";        }        document.getElementById("anSaveBtn").textContent = "Ном засах";        document.getElementById("anCancelBtn").style.display = "";        форм.scrollIntoView({ behavior: "smooth" });        return;      }    if (үйлдэл === "stockMinus" || үйлдэл === "stockPlus") {      const input = document.querySelector('[data-an-stock="' + id + '"]');      if (input) {        let в = Number(input.value) || 0;        в = үйлдэл === "stockPlus" ? в + 1 : Math.max(0, в - 1);        input.value = в;      }      return;    }    if (үйлдэл === "best") {      const одоо = захиалгатУнших("adminBest", null);      try { localStorage.setItem("adminBest", JSON.stringify(одоо === id ? null : id)); } catch (e) {}      номЖагсаалтСэргээх();      мэдэгдэл(одоо === id ? "Best болиуллаа." : "«" + н.title + "» Best боллоо.");      return;    }    if (үйлдэл === "sanal") {      let рек = захиалгатУнших("adminRec", []);      рек = рек.includes(id) ? рек.filter(x => x !== id) : [...рек, id].slice(0, 10);      try { localStorage.setItem("adminRec", JSON.stringify(рек)); } catch (e) {}      номЖагсаалтСэргээх();      мэдэгдэл(рек.includes(id) ? "Санал болгоход нэмлээ." : "Саналаас хаслаа.");      return;    }    if (үйлдэл === "hadgalah") {      const кат = document.querySelector('[data-an-cat="' + id + '"]');      const үн = document.querySelector('[data-an-price="' + id + '"]');      const үлд = document.querySelector('[data-an-stock="' + id + '"]');      н.category = кат ? кат.value : н.category;      н.price = үн ? (Number(үн.value) || 0) : н.price;      н.stock = Math.max(0, үлд ? Number(үлд.value) : н.stock);      const зассан = захиалгатУнших("bookEdit", {});      const х = зассан[id] || {};      х.category = н.category; х.price = н.price; х.stock = н.stock;      зассан[id] = х;      if (н.uid) зассан[н.uid] = { category: н.category, price: н.price, stock: н.stock };      try { localStorage.setItem("bookEdit", JSON.stringify(зассан)); } catch (e) {}      try { үлдэгдэлХадгалах(н); } catch (e) {}      н.image = хавтасЗурах(н.title, н.author, н.category, н.өнгө1, н.өнгө2, н.id % 4);      номЖагсаалтСэргээх();      мэдэгдэл("«" + н.title + "» шинэчлэгдлээ (үлдэгдэл: " + н.stock + ").");    }  });  on("adminBestTseverleh", "click", () => { try { localStorage.setItem("adminBest", "null"); } catch (e) {} номЖагсаалтСэргээх(); });  on("adminRecTseverleh", "click", () => { try { localStorage.setItem("adminRec", "[]"); } catch (e) {} номЖагсаалтСэргээх(); });
+        const preview = document.getElementById("anImagePreview");        if (preview && н.image) {          preview.innerHTML = '<img src="' + н.image + '" alt="Preview" style="max-width:200px;max-height:280px;border-radius:8px;border:2px solid #fed7aa;">';          preview.style.display = "block";        }        document.getElementById("anSaveBtn").textContent = "Ном засах";        document.getElementById("anCancelBtn").style.display = "";        форм.scrollIntoView({ behavior: "smooth" });        return;      }    if (үйлдэл === "stockMinus" || үйлдэл === "stockPlus") {      const input = document.querySelector('[data-an-stock="' + id + '"]');      if (input) {        let в = Number(input.value) || 0;        в = үйлдэл === "stockPlus" ? в + 1 : Math.max(0, в - 1);        input.value = в;      }      return;    }    if (үйлдэл === "best") {      const одоо = захиалгатУнших("adminBest", null);      try { localStorage.setItem("adminBest", JSON.stringify(одоо === id ? null : id)); } catch (e) {}      номЖагсаалтСэргээх();      мэдэгдэл(одоо === id ? "Best болиуллаа." : "«" + н.title + "» Best боллоо.");      return;    }    if (үйлдэл === "sanal") {      let рек = захиалгатУнших("adminRec", []);      рек = рек.includes(id) ? рек.filter(x => x !== id) : [...рек, id].slice(0, 10);      try { localStorage.setItem("adminRec", JSON.stringify(рек)); } catch (e) {}      номЖагсаалтСэргээх();      мэдэгдэл(рек.includes(id) ? "Санал болгоход нэмлээ." : "Саналаас хаслаа.");      return;    }    if (үйлдэл === "hadgalah") {      const кат = document.querySelector('[data-an-cat="' + id + '"]');      const үн = document.querySelector('[data-an-price="' + id + '"]');      const үлд = document.querySelector('[data-an-stock="' + id + '"]');      н.category = кат ? кат.value : н.category;      н.price = үн ? (Number(үн.value) || 0) : н.price;      н.stock = Math.max(0, үлд ? Number(үлд.value) : н.stock);      const зассан = захиалгатУнших("bookEdit", {});      const х = зассан[id] || {};      х.category = н.category; х.price = н.price; х.stock = н.stock;      зассан[id] = х;      if (н.uid) зассан[н.uid] = { category: н.category, price: н.price, stock: н.stock };      try { localStorage.setItem("bookEdit", JSON.stringify(зассан)); } catch (e) {}      try { үлдэгдэлХадгалах(н); } catch (e) {}      н.image = номЗураг(н.title) || хавтасЗурах(н.title, н.author, н.category, н.өнгө1, н.өнгө2, н.id % 4);      номЖагсаалтСэргээх();      мэдэгдэл("«" + н.title + "» шинэчлэгдлээ (үлдэгдэл: " + н.stock + ").");    }  });  on("adminBestTseverleh", "click", () => { try { localStorage.setItem("adminBest", "null"); } catch (e) {} номЖагсаалтСэргээх(); });  on("adminRecTseverleh", "click", () => { try { localStorage.setItem("adminRec", "[]"); } catch (e) {} номЖагсаалтСэргээх(); });
   // Админ: хүргэлтийн тохиргооны формууд  
 const хотФорм = document.getElementById("adminCityForm");  if (хотФорм) хотФорм.addEventListener("submit", э => {    э.preventDefault();    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const нэр = ((document.getElementById("acName") || {}).value || "").trim();    const үнэ = Number((document.getElementById("acFee") || {}).value);    if (!нэр || !(үнэ >= 0)) { мэдэгдэл("Хотын нэр, үнэ зөв оруулна уу."); return; }    const а = админТохиргооАвах();    if (а.delivery.cities.some(c => c.name === нэр)) { мэдэгдэл("Энэ хот аль хэдийн байна."); return; }    а.delivery.cities.push({ name: нэр, fee: үнэ, enabled: true });    if (админТохиргооХадгалах({ delivery: а.delivery })) {      хотФорм.reset();      админХүргэлтЗурах();      try { хүргэлтМэдээлэлШинэчлэх(); } catch (e) {}      мэдэгдэл("«" + нэр + "» нэмэгдлээ.");    }  });  const босгоФорм = document.getElementById("adminShipForm");  if (босгоФорм) босгоФорм.addEventListener("submit", э => {    э.preventDefault();    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const а = админТохиргооАвах();    а.delivery.freeThreshold = Math.max(0, Number((document.getElementById("asThreshold") || {}).value) || 0);    const сонгосон = [];    document.querySelectorAll("[data-free-city]").forEach(inp => { if (inp.checked) сонгосон.push(inp.getAttribute("data-free-city")); });    а.delivery.freeCities = сонгосон.filter(n => а.delivery.cities.some(c => c.name === n));    if (админТохиргооХадгалах({ delivery: а.delivery })) {      админХүргэлтЗурах();      try { хүргэлтМэдээлэлШинэчлэх(); } catch (e) {}      try { худалдахТооцоо(); } catch (e) {}      мэдэгдэл("Хүргэлтийн тохиргоо хадгалагдлаа ✓ Нүүр болон тооцоо шинэчлэгдлээ.");    }  });  
 // Админ: түрээсийн тохиргоо  
@@ -727,20 +740,217 @@ const сайтФорм = document.getElementById("adminSiteForm");  if (сайт
 const ангилалФорм = document.getElementById("adminAngilalForm");  if (ангилалФорм) ангилалФорм.addEventListener("submit", э => {    э.preventDefault();    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const нэр = ((document.getElementById("anAngilalNer") || {}).value || "").trim().slice(0, 30);    if (!нэр) { мэдэгдэл("Ангиллын нэр оруулна уу."); return; }    const багц = ангилалБүхАвах();    if (нэр in багц) { мэдэгдэл("«" + нэр + "» ангилал аль хэдийнэ байна."); return; }    try {      let custom = JSON.parse(localStorage.getItem("customAngilal") || "[]");      if (!Array.isArray(custom)) custom = [];      custom.push(нэр);      localStorage.setItem("customAngilal", JSON.stringify(custom));    } catch (e) { мэдэгдэл("Хадгалахад алдаа гарлаа."); return; }    try { ангилалФорм.reset(); } catch (e) {}    try { ангилалСонголтДүүргэх(); ангилалЗурах(); } catch (e) {}    мэдэгдэл("«" + нэр + "» ангилал нэмэгдлээ.");  });  const ангилалЖагс = document.getElementById("adminAngilalList");  if (ангилалЖагс) ангилалЖагс.addEventListener("click", э => {    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const б = э.target.closest("[data-cat-edit],[data-cat-save],[data-cat-cancel],[data-cat-del]");    if (!б) return;    if (б.hasAttribute("data-cat-edit")) { засажБуйАнгилал = б.getAttribute("data-cat-edit"); try { ангилалЗурах(); } catch (e) {} return; }    if (б.hasAttribute("data-cat-cancel")) { засажБуйАнгилал = null; try { ангилалЗурах(); } catch (e) {} return; }    if (б.hasAttribute("data-cat-save")) {      const хуучин = б.getAttribute("data-cat-save");      const оролт = document.getElementById("adminAngilalEditInput");      const шинэ = оролт ? оролт.value : "";      const тоо = ангилалНэрСолих(хуучин, шинэ);      if (тоо === false) return;      засажБуйАнгилал = null;      try { номЖагсаалтСэргээх(); ангилалСонголтДүүргэх(); ангилалЗурах(); админЗурах(); } catch (e) {}      мэдэгдэл("«" + хуучин + "» → «" + String(шинэ).trim() + "» болголоо (" + тоо + " ном).");      return;    }    if (б.hasAttribute("data-cat-del")) {      const нэр = б.getAttribute("data-cat-del");      const багц = ангилалБүхАвах();      const тоо = багц[нэр] || 0;      let шилжүүлэх = null;      if (тоо > 0) {        const сонголт = ангилалЖагс.querySelector('[data-cat-move="' + нэр.replace(/"/g, "") + '"]');        шилжүүлэх = сонголт ? сонголт.value : null;        if (!шилжүүлэх || шилжүүлэх === нэр) { мэдэгдэл("Эхлээд номнуудыг шилжүүлэх ангиллаа сонгоно уу."); return; }        if (!confirm("«" + нэр + "»-ийн " + тоо + " номыг «" + шилжүүлэх + "» руу шилжүүлж, ангиллыг устгах уу?")) return;        номнууд.forEach(n => { if (String(n.category) === нэр) номТалбарХадгалах(n, { category: шилжүүлэх }); });      } else {        if (!confirm("«" + нэр + "» ангиллыг устгах уу?")) return;      }      try {        let custom = JSON.parse(localStorage.getItem("customAngilal") || "[]");        if (!Array.isArray(custom)) custom = [];        localStorage.setItem("customAngilal", JSON.stringify(custom.filter(к => к !== нэр)));      } catch (e) {}      try { номЖагсаалтСэргээх(); ангилалСонголтДүүргэх(); ангилалЗурах(); админЗурах(); } catch (e) {}      мэдэгдэл("«" + нэр + "» ангилал устгагдлаа.");    }  });  
 // Админ: зохиолч удирдах  
 // Админ: зохиолч удирдах (нэмэх + засах)
-const зохиолчНэмэхФорм = document.getElementById("adminZohiolchForm");  if (зохиолчНэмэхФорм) зохиолчНэмэхФорм.addEventListener("submit", э => {    э.preventDefault();    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const нэр = ((document.getElementById("anZohiolchNer") || {}).value || "").trim().slice(0, 60);    const зураг = ((document.getElementById("anZohiolchZurag") || {}).value || "").trim();    const намтар = ((document.getElementById("anZohiolchBio") || {}).value || "").trim();    const editId = ((document.getElementById("anZohiolchId") || {}).value || "").trim();    if (!нэр) { мэдэгдэл("Зохиолчийн нэр оруулна уу."); return; }    const багц = зохиолчСтатАвах();    if (editId) {      // Засах режим
+const зохиолчНэмэхФорм = document.getElementById("adminZohiolchForm");  if (зохиолчНэмэхФорм) зохиолчНэмэхФорм.addEventListener("submit", э => {    э.preventDefault();    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const нэр = ((document.getElementById("anZohiolchNer") || {}).value || "").trim().slice(0, 60);    const зураг = ((document.getElementById("anZohiolchZurag") || {}).value || "").trim();    const намтар = ((document.getElementById("anZohiolchBio") || {}).value || "").trim();    const сэдэв = ((document.getElementById("anZohiolchTopic") || {}).value || "");    const ангилал = ((document.getElementById("anZohiolchCategory") || {}).value || "");    const editId = ((document.getElementById("anZohiolchId") || {}).value || "").trim();    if (!нэр) { мэдэгдэл("Зохиолчийн нэр оруулна уу."); return; }    const багц = зохиолчСтатАвах();    if (editId) {      // Засах режим
         if (нэр !== editId && (нэр in багц)) { мэдэгдэл("«" + нэр + "» зохиолч аль хэдийнэ байна."); return; }        // нэр солих
         if (нэр !== editId) { зохиолчНэрСолих(editId, нэр); }        // мэдээлэл хадгалах
-        зохиолчМэдээлэлЗасах(нэр, зураг, намтар);        мэдэгдэл("«" + нэр + "» зохиолч засагдлаа.");    } else {      // Шинэ нэмэх
-        if (нэр in багц) { мэдэгдэл("«" + нэр + "» зохиолч аль хэдийнэ байна."); return; }        try {          let custom = JSON.parse(localStorage.getItem("customZohiolch") || "[]");          if (!Array.isArray(custom)) custom = [];          custom.push(нэр);          localStorage.setItem("customZohiolch", JSON.stringify(custom));        } catch (e) { мэдэгдэл("Хадгалахад алдаа гарлаа."); return; }        зохиолчМэдээлэлЗасах(нэр, зураг, намтар);        мэдэгдэл("«" + нэр + "» зохиолч нэмэгдлээ. Ном нэмэхдээ сонгоно уу.");      }    try { зохиолчНэмэхФорм.reset(); } catch (e) {}    const cancelBtn = document.getElementById("anZohiolchCancelBtn"); if (cancelBtn) cancelBtn.style.display = "none";    const saveBtn = document.getElementById("anZohiolchSaveBtn"); if (saveBtn) saveBtn.textContent = "Зохиолч нэмэх";    const idInput = document.getElementById("anZohiolchId"); if (idInput) idInput.value = "";    try { зохиолчСаналуудДүүргэх(); админЗохиолчЗурах(); } catch (e) {}  });  // Зохиолч болих товч
+        зохиолчМэдээлэлЗасах(нэр, зураг, намтар, сэдэв, ангилал);        мэдэгдэл("«" + нэр + "» зохиолч засагдлаа.");    } else {      // Шинэ нэмэх
+        if (нэр in багц) { мэдэгдэл("«" + нэр + "» зохиолч аль хэдийнэ байна."); return; }        try {          let custom = JSON.parse(localStorage.getItem("customZohiolch") || "[]");          if (!Array.isArray(custom)) custom = [];          custom.push(нэр);          localStorage.setItem("customZohiolch", JSON.stringify(custom));        } catch (e) { мэдэгдэл("Хадгалахад алдаа гарлаа."); return; }        зохиолчМэдээлэлЗасах(нэр, зураг, намтар, сэдэв, ангилал);        мэдэгдэл("«" + нэр + "» зохиолч нэмэгдлээ. Ном нэмэхдээ сонгоно уу.");      }    try { зохиолчНэмэхФорм.reset(); } catch (e) {}    const cancelBtn = document.getElementById("anZohiolchCancelBtn"); if (cancelBtn) cancelBtn.style.display = "none";    const saveBtn = document.getElementById("anZohiolchSaveBtn"); if (saveBtn) saveBtn.textContent = "Зохиолч нэмэх";    const idInput = document.getElementById("anZohiolchId"); if (idInput) idInput.value = "";    try { зохиолчСаналуудДүүргэх(); админЗохиолчЗурах(); } catch (e) {}  });  // Зохиолч болих товч
 const anZohiolchCancelBtn = document.getElementById("anZohiolchCancelBtn");  if (anZohiolchCancelBtn) anZohiolchCancelBtn.addEventListener("click", () => {    const форм = document.getElementById("adminZohiolchForm");    if (форм) { форм.reset(); }    const cancelBtn = document.getElementById("anZohiolchCancelBtn"); if (cancelBtn) cancelBtn.style.display = "none";    const saveBtn = document.getElementById("anZohiolchSaveBtn"); if (saveBtn) saveBtn.textContent = "Зохиолч нэмэх";    const idInput = document.getElementById("anZohiolchId"); if (idInput) idInput.value = "";    засажБуйЗохиолч = null;    админЗохиолчЗурах();  });  // Preview зураг
-const anZohiolchZurag = document.getElementById("anZohiolchZurag");  if (anZohiolchZurag) anZohiolchZurag.addEventListener("input", () => {    const preview = document.getElementById("anZohiolchPreview");    if (preview) {      const url = anZohiolchZurag.value.trim();      if (url) {        preview.innerHTML = '<img src="' + url + '" alt="Preview" style="max-width:200px;max-height:200px;border-radius:8px;border:2px solid #fed7aa;">';        preview.style.display = "block";      } else {        preview.style.display = "none";        preview.innerHTML = "";      }    }  });  const зохиолчЖагс = document.getElementById("adminZohiolchList");  if (зохиолчЖагс) зохиолчЖагс.addEventListener("click", э => {    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const б = э.target.closest("[data-zoh-edit],[data-zoh-save],[data-zoh-cancel],[data-zoh-del]");    if (!б) return;    if (б.hasAttribute("data-zoh-edit")) {      засажБуйЗохиолч = б.getAttribute("data-zoh-edit");      try { админЗохиолчЗурах(); } catch (e) {}      // Формыг дүүргэх
-        const инфо = зохиолчМэдээлэлАвах();        const и = инфо[засажБуйЗохиолч] || {};        document.getElementById("anZohiolchNer").value = засажБуйЗохиолч;        document.getElementById("anZohiolchZurag").value = и.zurag || "";        document.getElementById("anZohiolchBio").value = и.bio || "";        document.getElementById("anZohiolchId").value = засажБуйЗохиолч;        const preview = document.getElementById("anZohiolchPreview");        if (preview && и.zurag) {          preview.innerHTML = '<img src="' + и.zurag + '" alt="Preview" style="max-width:200px;max-height:200px;border-radius:8px;border:2px solid #fed7aa;">';          preview.style.display = "block";        }        document.getElementById("anZohiolchSaveBtn").textContent = "Зохиолч засах";        document.getElementById("anZohiolchCancelBtn").style.display = "";      return;    }    if (б.hasAttribute("data-zoh-cancel")) { засажБуйЗохиолч = null; try { админЗохиолчЗурах(); } catch (e) {} return; }    if (б.hasAttribute("data-zoh-save")) {      const хуучин = б.getAttribute("data-zoh-save");      const оролт = document.getElementById("adminZohiolchEditInput");      const шинэ = оролт ? оролт.value : "";      const зураг = document.getElementById("adminZohiolchEditImage") ? document.getElementById("adminZohiolchEditImage").value : "";      const намтар = document.getElementById("adminZohiolchEditBio") ? document.getElementById("adminZohiolchEditBio").value : "";      const тоо = зохиолчНэрСолих(хуучин, шинэ);      if (тоо === false) return;      // мэдээлэл хадгалах
-        зохиолчМэдээлэлЗасах(шинэ || хуучин, зураг, намтар);      засажБуйЗохиолч = null;      try { номЖагсаалтСэргээх(); зохиолчСаналуудДүүргэх(); админЗохиолчЗурах(); админЗурах(); } catch (e) {}      мэдэгдэл("«" + хуучин + "» → «" + String(шинэ).trim() + "» болголоо (" + тоо + " ном).");      return;    }    if (б.hasAttribute("data-zoh-del")) {      const нэр = б.getAttribute("data-zoh-del");      const багц = зохиолчСтатАвах();      const тоо = багц[нэр] || 0;      if (тоо > 0) {        if (!confirm("«" + нэр + "»-ийн " + тоо + " номыг бүгдийг нь устгах уу?")) return;        номнууд.filter(n => String(n.author) === нэр).map(n => n.id).forEach(id => { try { номУстгах(id); } catch (e) {} });      } else {        if (!confirm("«" + нэр + "» зохиолчийг устгах уу?")) return;        try {          let custom = JSON.parse(localStorage.getItem("customZohiolch") || "[]");          if (!Array.isArray(custom)) custom = [];          localStorage.setItem("customZohiolch", JSON.stringify(custom.filter(з => з !== нэр)));        } catch (e) {}      }      try { номЖагсаалтСэргээх(); зохиолчСаналуудДүүргэх(); админЗохиолчЗурах(); админЗурах(); } catch (e) {}      мэдэгдэл("«" + нэр + "» устгагдлаа.");    }  });  
+const anZohiolchZurag = document.getElementById("anZohiolchZurag");  if (anZohiolchZurag) anZohiolchZurag.addEventListener("input", () => {    const preview = document.getElementById("anZohiolchPreview");    if (preview) {      const url = anZohiolchZurag.value.trim();      if (url) {        preview.innerHTML = '<img src="' + url + '" alt="Preview" style="max-width:200px;max-height:200px;border-radius:8px;border:2px solid #fed7aa;">';        preview.style.display = "block";      } else {        preview.style.display = "none";        preview.innerHTML = "";      }    }  });  const зохиолчЖагс = document.getElementById("adminZohiolchList");  if (зохиолчЖагс) зохиолчЖагс.addEventListener("click", э => {    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }    const б = э.target.closest("[data-zoh-edit],[data-zoh-save],[data-zoh-cancel],[data-zoh-del]");    if (!б) return;    if (б.hasAttribute("data-zoh-edit")) { засажБуйЗохиолч = б.getAttribute("data-zoh-edit"); try { админЗохиолчЗурах(); } catch (e) {} return; }    if (б.hasAttribute("data-zoh-cancel")) { засажБуйЗохиолч = null; try { админЗохиолчЗурах(); } catch (e) {} return; }    if (б.hasAttribute("data-zoh-save")) {      const хуучин = б.getAttribute("data-zoh-save");      const оролт = document.getElementById("adminZohiolchEditInput");      const шинэ = оролт ? оролт.value : "";      const зураг = document.getElementById("adminZohiolchEditImage") ? document.getElementById("adminZohiolchEditImage").value : "";      const намтар = document.getElementById("adminZohiolchEditBio") ? document.getElementById("adminZohiolchEditBio").value : "";
+      const сэдэвЭл = document.getElementById("adminZohiolchEditTopic");
+      const ангиЭл = document.getElementById("adminZohiolchEditAngilal");      const тоо = зохиолчНэрСолих(хуучин, шинэ);      if (тоо === false) return;      // мэдээлэл хадгалах
+        зохиолчМэдээлэлЗасах(шинэ || хуучин, зураг, намтар, сэдэвЭл ? сэдэвЭл.value : undefined, ангиЭл ? ангиЭл.value : undefined);      засажБуйЗохиолч = null;      try { номЖагсаалтСэргээх(); зохиолчСаналуудДүүргэх(); админЗохиолчЗурах(); админЗурах(); } catch (e) {}      мэдэгдэл("«" + хуучин + "» → «" + String(шинэ).trim() + "» болголоо (" + тоо + " ном).");      return;    }    if (б.hasAttribute("data-zoh-del")) {      const нэр = б.getAttribute("data-zoh-del");      const багц = зохиолчСтатАвах();      const тоо = багц[нэр] || 0;      if (тоо > 0) {        if (!confirm("«" + нэр + "»-ийн " + тоо + " номыг бүгдийг нь устгах уу?")) return;        номнууд.filter(n => String(n.author) === нэр).map(n => n.id).forEach(id => { try { номУстгах(id); } catch (e) {} });      } else {        if (!confirm("«" + нэр + "» зохиолчийг устгах уу?")) return;        try {          let custom = JSON.parse(localStorage.getItem("customZohiolch") || "[]");          if (!Array.isArray(custom)) custom = [];          localStorage.setItem("customZohiolch", JSON.stringify(custom.filter(з => з !== нэр)));        } catch (e) {}      }      try { номЖагсаалтСэргээх(); зохиолчСаналуудДүүргэх(); админЗохиолчЗурах(); админЗурах(); } catch (e) {}      мэдэгдэл("«" + нэр + "» устгагдлаа.");    }  });  
 // Админ: түрээсийн жагсаалт  
 const түрээсАдминЖагс = document.getElementById("rentList");  if (түрээсАдминЖагс) түрээсАдминЖагс.addEventListener("click", э => {    const дэлгэр = э.target.closest(".admin-rent .z-dugaar, .admin-rent .z-ognoo");    const б = э.target.closest("[data-radmin]");    if (б) { админТүрээсҮйлдэл(б.getAttribute("data-radmin"), б.getAttribute("data-id")); return; }    if (дэлгэр) {      const карт = э.target.closest(".admin-rent");      const д = карт ? карт.querySelector(".z-details") : null;      if (д) д.style.display = д.style.display === "none" ? "block" : "none";    }  });  ["rentHailt", "rentDate"].forEach(id => { on(id, "input", () => { try { админТүрээсЗурах(); } catch (e) {} }); });  on("rentFilter", "change", () => { try { админТүрээсЗурах(); } catch (e) {} });  on("rentRefresh", "click", () => { try { админТүрээсЗурах(); } catch (e) {} мэдэгдэл("Түрээсийн жагсаалт шинэчлэгдлээ."); });  
+// --- Админ: бэлгийн код үүсгэх / устгах ---
+const бэлэгКодФорматЗөв = код => /^[A-Z0-9-]{3,24}$/.test(код);
+// --- Зардаг бэлгийн картын CRUDA ---
+const бэлэгЗарУтга = и => и.төрөл === "хувь" ? и.дүн + "%" : мөнгөТооцоо(и.дүн);
+window.__belegBoot = (window.__belegBoot || []).concat("зарУтга");
+function админБэлэгЗарЗамуудШинэчлэх() {
+  try { белэгЗарШинэчлэх(); } catch (e) {}
+  const ил = document.getElementById("adminBelegZarList");
+  if (!ил) return;
+  const ж = БЭЛЭГ_ЗАРАА;
+  const тооЭл = document.getElementById("adminBelegZarToo");
+  if (тооЭл) тооЭл.textContent = ж.length;
+  ил.innerHTML = ж.length ? ж.map(и => {
+    const зураг = и.зураг || бэлэгSVGЗураг(бэлэгЗарУтга(и), "#a63f2a", "#f0b74a");
+    const идэвх = и.идэвхт !== false;
+    return '<div class="admin-user" data-bzar' + (идэвх ? '' : ' style="opacity:.55;"') + '>' +
+      '<img src="' + зураг + '" alt="" style="width:86px;height:50px;object-fit:cover;border-radius:8px;border:1px solid #ead9c8;">' +
+      '<div class="au-idalgaa"><strong>' + htmlЭскейп(и.title || "") + '</strong><br><small style="color:#8a6d5b;">' + бэлэгЗарУтга(и) + ' • ' + (идэвх ? "Идэвхтэй" : "Идэвхгүй") + (и.тайлбар ? ' • ' + htmlЭскейп(и.тайлбар) : '') + '</small></div>' +
+      '<button type="button" class="saaral" data-bzar-edit="' + htmlЭскейп(и.id) + '">✎ Засах</button>' +
+      '<button type="button" class="saaral" data-bzar-toggle="' + htmlЭскейп(и.id) + '" title="Идэвхтэй/Идэвхгүй">' + (идэвх ? "⏸ Идэвхгүй болгох" : "▶ Идэвхжүүлэх") + '</button>' +
+      '<button type="button" class="admin-user-del" data-bzar-del="' + htmlЭскейп(и.id) + '" title="Бүтээгдэхүүнийг устгах">🗑</button></div>';
+  }).join("") : '<p style="color:#8a6d5b;">Бүтээгдэхүүн байхгүй. Дээрх формоор нэмнэ үү.</p>';
+}
+function админБэлэгЗарФормЦэвэрлэх() {
+  try {
+    document.getElementById("azEditId").value = "";
+    document.getElementById("azTitle").value = "";
+    document.getElementById("azZurag").value = "";
+    document.getElementById("azTurul").value = "мөнгө";
+    document.getElementById("azDun").value = "";
+    document.getElementById("azTailbar").value = "";
+    document.getElementById("azIdewh").value = "1";
+    const са = document.getElementById("adminBelegZarSave");
+    if (са) са.textContent = "Карт нэмэх";
+    const бо = document.getElementById("adminBelegZarCancel");
+    if (бо) бо.style.display = "none";
+  } catch (e) {}
+}
+on("adminBelegZarSave", "click", () => {
+  if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }
+  const гэрэл = document.getElementById("azEditId");
+  const нЭл = document.getElementById("azTitle");
+  const зЭл = document.getElementById("azZurag");
+  const тЭл = document.getElementById("azTurul");
+  const дЭл = document.getElementById("azDun");
+  const бЭл = document.getElementById("azTailbar");
+  const рЭл = document.getElementById("azIdewh");
+  if (!нЭл || !тЭл || !дЭл) return;
+  const title = (нЭл.value || "").trim();
+  const дүн = Number(дЭл.value);
+  if (!title) { мэдэгдэл("Картын нэр оруулна уу."); return; }
+  if (!(дүн > 0)) { мэдэгдэл("Дүн 0-ээс их тоо оруулна уу."); return; }
+  if (тЭл.value === "хувь" && дүн > 99) { мэдэгдэл("Хувийн дүн 99-ээс бага байх ёстой."); return; }
+  try { белэгЗарШинэчлэх(); } catch (e) {}
+  const бүртгэл = {
+    title: title,
+    зураг: (зЭл.value || "").trim(),
+    төрөл: тЭл.value,
+    дүн: дүн,
+    тайлбар: (бЭл.value || "").trim(),
+    идэвхт: рЭл.value !== "0"
+  };
+  const засахId = гэрэл ? гэрэл.value : "";
+  if (засахId) {
+    const т = БЭЛЭГ_ЗАРАА.find(и => и && и.id === засахId);
+    if (!т) { мэдэгдэл("Бүтээгдэхүүн олдсонгүй."); return; }
+    Object.assign(т, бүртгэл);
+    мэдэгдэл("«" + title + "» шинэчлэгдлээ ✓");
+  } else {
+    бүртгэл.id = "bz" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100);
+    БЭЛЭГ_ЗАРАА.push(бүртгэл);
+    мэдэгдэл("«" + title + "» нэмэгдлээ ✓ Хэрэглэгчид худалдаж авах боломжтой.");
+  }
+  белэгЗарХадгалах();
+  админБэлэгЗарЗамуудШинэчлэх();
+  админБэлэгЗарФормЦэвэрлэх();
+  try { бэлэгЗарЗурах(); } catch (e) {}
+});
+on("adminBelegZarCancel", "click", админБэлэгЗарФормЦэвэрлэх);
+const бэлэгЗарАдминЖагс = document.getElementById("adminBelegZarList");
+if (бэлэгЗарАдминЖагс) бэлэгЗарАдминЖагс.addEventListener("click", э => {
+  if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }
+  const засах = э.target.closest("[data-bzar-edit]");
+  if (засах) {
+    try { белэгЗарШинэчлэх(); } catch (e) {}
+    const т = БЭЛЭГ_ЗАРАА.find(и => и && и.id === засах.getAttribute("data-bzar-edit"));
+    if (!т) return;
+    document.getElementById("azEditId").value = т.id;
+    document.getElementById("azTitle").value = т.title || "";
+    document.getElementById("azZurag").value = т.зураг && String(т.зураг).indexOf("data:") === 0 ? "" : (т.зураг || "");
+    document.getElementById("azTurul").value = т.төрөл === "хувь" ? "хувь" : "мөнгө";
+    document.getElementById("azDun").value = т.дүн;
+    document.getElementById("azTailbar").value = т.тайлбар || "";
+    document.getElementById("azIdewh").value = т.идэвхт === false ? "0" : "1";
+    const са = document.getElementById("adminBelegZarSave");
+    if (са) са.textContent = "Өөрчлөлт хадгалах";
+    const бо = document.getElementById("adminBelegZarCancel");
+    if (бо) бо.style.display = "";
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e2) {}
+    return;
+  }
+  const солих = э.target.closest("[data-bzar-toggle]");
+  if (солих) {
+    try { белэгЗарШинэчлэх(); } catch (e2) {}
+    const т = БЭЛЭГ_ЗАРАА.find(и => и && и.id === солих.getAttribute("data-bzar-toggle"));
+    if (!т) return;
+    т.идэвхт = !(т.идэвхт !== false);
+    белэгЗарХадгалах();
+    админБэлэгЗарЗамуудШинэчлэх();
+    try { бэлэгЗарЗурах(); } catch (e3) {}
+    мэдэгдэл(т.идэвхт ? "«" + т.title + "» идэвхжлээ — зарагдахаар боллоо." : "«" + т.title + "» идэвхгүй боллоо — дэлгүүрээс нуугдана.");
+    return;
+  }
+  const устгах = э.target.closest("[data-bzar-del]");
+  if (устгах) {
+    try { белэгЗарШинэчлэх(); } catch (e2) {}
+    const т = БЭЛЭГ_ЗАРАА.find(и => и && и.id === устгах.getAttribute("data-bzar-del"));
+    if (!т) return;
+    if (!confirm("«" + (т.title || "") + "» бүтээгдэхүүнийг устгах уу?")) return;
+    БЭЛЭГ_ЗАРАА.splice(БЭЛЭГ_ЗАРАА.indexOf(т), 1);
+    белэгЗарХадгалах();
+    админБэлэгЗарЗамуудШинэчлэх();
+    try { бэлэгЗарЗурах(); } catch (e3) {}
+    мэдэгдэл("«" + (т.title || "") + "» устгагдлаа.");
+    if (document.getElementById("azEditId").value === т.id) админБэлэгЗарФормЦэвэрлэх();
+  }
+});
+// Дээд түвшний админЗурах-аас дуудахын тулд глобал болгоно (админЭхлүүлэх-ийн локал хамрах хүрээнээс)
+window.__belegBoot = (window.__belegBoot || []).concat("экспоз");
+window.админБэлэгКодЗурах = админБэлэгКодЗурах;
+window.админБэлэгЗарЗамуудШинэчлэх = админБэлэгЗарЗамуудШинэчлэх;
+// --- Код удирдах (байгаа + идэвхийг хянан солих) ---
+const бэлэгКодТэмдэглэл = (к, д) => (д.төрөл === "хувь" ? д.дүн + "%" : мөнгөТооцоо(д.дүн)) + " • " + (д.идэвхт === false ? "Идэвхгүй" : "Идэвхтэй") + (д.эзэмшигч ? " • худалдан авагч: " + д.эзэмшигч : "");
+function админБэлэгКодЗурах() {
+  if (!админБайгаа()) return;
+  const ил = document.getElementById("adminBelegList");
+  if (!ил) return;
+  try { белэгКодШинэчлэх(); } catch (e) {}
+  const кодууд = Object.keys(БЕЛЕГ_КОД);
+  ил.innerHTML = кодууд.length ? кодууд.map(к => {
+    const д = БЕЛЕГ_КОД[к] || {};
+    const идэвх = д.идэвхт !== false;
+    return '<div class="admin-user" data-beleg-row' + (идэвх ? '' : ' style="opacity:.55;"') + '><div class="au-idalgaa"><strong>🎁 ' + htmlЭскейп(к) + '</strong><br><small style="color:#8a6d5b;">' + бэлэгКодТэмдэглэл(к, д) + '</small></div>' +
+      '<button type="button" class="saaral" data-code-toggle="' + htmlЭскейп(к) + '" title="Идэвхтэй/Идэвхгүй">' + (идэвх ? "⏸ Идэвхгүй болгох" : "▶ Идэвхжүүлэх") + '</button>' +
+      '<button type="button" class="admin-user-del" data-code-del="' + htmlЭскейп(к) + '" title="Кодыг устгах">🗑 Устгах</button></div>';
+  }).join("") : '<p style="color:#8a6d5b;">Одоогоор код байхгүй. Дээрх формоор үүсгэнэ үү.</p>';
+}
+on("adminBelegAdd", "click", () => {
+  if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }
+  const кЭл = document.getElementById("anBelegCode");
+  const тЭл = document.getElementById("anBelegTurul");
+  const дЭл = document.getElementById("anBelegDun");
+  if (!кЭл || !тЭл || !дЭл) return;
+  const код = кЭл.value.trim().toUpperCase().replace(/\s+/g, "");
+  const төрөл = тЭл.value;
+  const дүн = Number(дЭл.value);
+  if (!бэлэгКодФорматЗөв(код)) { мэдэгдэл("Код нь 3-24 тэмдэгт: үсэг, тоо, зураас (ж: NOM-10)."); return; }
+  if (!(дүн > 0)) { мэдэгдэл("Дүн 0-ээс их тоо оруулна уу."); return; }
+  if (төрөл === "хувь" && дүн > 99) { мэдэгдэл("Хувийн дүн 99-ээс бага байх ёстой."); return; }
+  if (БЕЛЕГ_КОД[код]) { мэдэгдэл("Энэ код аль хэдийн байгаа тул давхарлах боломжгүй."); return; }
+  БЕЛЕГ_КОД[код] = { төрөл: төрөл, дүн: дүн, идэвхт: true };
+  белэгКодХадгалах();
+  кЭл.value = ""; дЭл.value = "";
+  админБэлэгКодЗурах();
+  мэдэгдэл(код + " код үүсгэгдлээ ✓ Хэрэглэгчид идэвхжүүлэх боломжтой.");
+});
+const бэлэгКодЖагс = document.getElementById("adminBelegList");
+if (бэлэгКодЖагс) бэлэгКодЖагс.addEventListener("click", э => {
+  const солих = э.target.closest("[data-code-toggle]");
+  if (солих) {
+    if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }
+    const код = солих.getAttribute("data-code-toggle");
+    try { белэгКодШинэчлэх(); } catch (e) {}
+    const д = БЕЛЕГ_КОД[код];
+    if (!д) { мэдэгдэл("Код олдсонгүй."); return; }
+    д.идэвхт = !(д.идэвхт !== false);
+    белэгКодХадгалах();
+    админБэлэгКодЗурах();
+    try { бэлэгСтатус(); } catch (e) {}
+    мэдэгдэл(д.идэвхт === false ? код + " идэвхгүй боллоо — хэрэглэгчид ашиглах боломжгүй." : код + " дахин идэвхжлээ.");
+    return;
+  }
+  const б = э.target.closest("[data-code-del]");
+  if (!б) return;
+  if (!админБайгаа()) { мэдэгдэл("Зөвхөн админ."); return; }
+  const код = б.getAttribute("data-code-del");
+  if (!confirm(код + " бэлгийн кодыг устгах уу?")) return;
+  try { белэгКодШинэчлэх(); } catch (e) {}
+  delete БЕЛЕГ_КОД[код];
+  белэгКодХадгалах();
+  админБэлэгКодЗурах();
+  try { бэлэгСтатус(); } catch (e) {}
+  мэдэгдэл(код + " устгагдлаа.");
+});
+on("anBelegCode", "keydown", э => { if (э.key === "Enter") { э.preventDefault(); const т = document.getElementById("adminBelegAdd"); if (т) т.click(); } });
 // Админ зураглалд шинэ хэсгүүдийг залгах  
 алхам(() => { if (админБайгаа()) { try { админХүргэлтЗурах(); } catch (e) {} try { админТохиргооФормДүүргэх(); } catch (e) {} try { админТүрээсЗурах(); } catch (e) {} } });  алхам(() => { try { хүргэлтМэдээлэлШинэчлэх(); } catch (e) {} });  алхам(() => { try { хэрэглэгчТүрээсХураангуй(); } catch (e) {} });  алхам(() => { try { түрээсСануулгаШалгах(); } catch (e) {} });}
 window.админЭхлүүлэх = админЭхлүүлэх;
+window.__belegBoot = (window.__belegBoot || []).concat("эхлүүлэхТөгс");
 document.addEventListener("DOMContentLoaded", () => {
   (window.__админМаркапБэлэн || Promise.resolve()).then(() => { try { window.админЭхлүүлэх(); } catch (e) {} });
 });

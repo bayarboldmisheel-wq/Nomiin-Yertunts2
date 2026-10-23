@@ -36,6 +36,10 @@
             <span class="asc-text"><strong>Сайтын тохиргоо</strong><small>Ерөнхий тохиргоо, мэдээлэл</small></span>
             <span class="asc-arrow">›</span>
           </button>
+          <button type="button" class="admin-setting-card" data-admin-nav="beleg">
+            <span class="asc-text"><strong>Бэлгийн картууд</strong><small>Бэлгийн код үүсгэх, устгах</small></span>
+            <span class="asc-arrow">›</span>
+          </button>
         </div>
         <div id="adminSections">
           <div class="admin-section" data-section="hereglegch" style="display:none;">
@@ -122,12 +126,6 @@
               <button type="button" id="adminOrderRefresh" class="saaral">Шинэчлэх</button>
             </div>
             <div id="adminOrderList"></div>
-            <h4>Ирсэн зурвасууд (<span id="adminMsgToo">0</span>)</h4>
-            <div class="admin-filter">
-              <button type="button" id="adminMsgRefresh" class="saaral">Шинэчлэх</button>
-              <button type="button" id="adminMsgClear" class="saaral">Бүгдийг устгах</button>
-            </div>
-            <div id="adminMsgList"></div>
             <h4>Түрээсийн хяналт</h4>
             <div class="rent-stats" id="rentStats"></div>
             <div class="admin-filter">
@@ -182,6 +180,31 @@
               <label>Зохиолчийн нэр<input type="text" id="anZohiolchNer" maxlength="60" placeholder="ж: Шинэ зохиолч" required></label>
               <label>Зураг URL<input type="text" id="anZohiolchZurag" placeholder="https://images.pexels.com/photos/.../pexels-photo-xxx.jpeg?w=400&h=400&fit=crop"></label>
               <div id="anZohiolchPreview" style="display:none;margin-top:8px;text-align:center;"></div>
+              <label>Сэдэв
+                <select id="anZohiolchTopic">
+                  <option value="">—Сонгохгүй—</option>
+                  <option value="Амьдрал">Амьдрал</option>
+                  <option value="Хайр">Хайр</option>
+                  <option value="Түүх">Түүх</option>
+                  <option value="Философи">Философи</option>
+                  <option value="Эрүүл мэнд">Эрүүл мэнд</option>
+                  <option value="Сэтгэл зүй">Сэтгэл зүй</option>
+                  <option value="Нийгэм">Нийгэм</option>
+                  <option value="Өөрийгөө хөгжүүлэх">Өөрийгөө хөгжүүлэх</option>
+                  <option value="Адал явдал">Адал явдал</option>
+                  <option value="Намтар">Намтар</option>
+                </select>
+              </label>
+              <label>Ангилал
+                <select id="anZohiolchCategory">
+                  <option value="">—Сонгохгүй—</option>
+                  <option value="Уран зохиол">Уран зохиол</option>
+                  <option value="Түүх">Түүх</option>
+                  <option value="Философи">Философи</option>
+                  <option value="Эрүүл мэнд">Эрүүл мэнд</option>
+                  <option value="Ерөнхий боловсрол">Ерөнхий боловсрол</option>
+                </select>
+              </label>
               <label>Намтар / Танилцуулга<textarea id="anZohiolchBio" rows="4" maxlength="2000" placeholder="Зохиолчийн товч намтар, ажилласан жил, үнэт бүтээл, хөлс төрөл..."></textarea></label>
               <div class="tohirgoo-tovchnuud">
                 <button type="submit" id="anZohiolchSaveBtn">Зохиолч нэмэх</button>
@@ -211,6 +234,51 @@
               <button type="submit">Сайтын тохиргоо хадгалах</button>
             </form>
             <p class="tohirgoo-tailbar">Тэмдэглэл: бодит олон хэрэглэгчтэй системд эдгээр тохиргоо backend/database дээр төвлөрч, админы эрх сервер талд шалгагдах ёстой.</p>
+          </div>
+          <div class="admin-section" data-section="beleg" style="display:none;">
+            <button type="button" class="saaral admin-sec-back" data-sec-back>← Буцах</button>
+            <h4>Зардаг бэлгийн картын удирдлага</h4>
+            <p class="tohirgoo-tailbar">Нүүр хуудасны «Бэлгийн карт» тасагт харагдах бүтээгдэхүүнүүд. Карт нэмэх, засах, тус бүрийг идэвх/идэвхгүй болгох, устгах боломжтой.</p>
+            <form id="adminBelegZarForm" class="admin-form" onsubmit="return false;">
+              <input type="hidden" id="azEditId" value="">
+              <label>Картын нэр<input type="text" id="azTitle" maxlength="60" placeholder="ж: 5,000₮ Бэлгийн карт" required></label>
+              <label>Зургийн URL (хоосон бол системийн зураг гарна)<input type="text" id="azZurag" placeholder="https://... (ж: pexels өнгө бүхий зураг)"></label>
+              <label>Хөнгөлөлтийн төрөл
+                <select id="azTurul">
+                  <option value="мөнгө">Мөнгөн дүнгийн хөнгөлөлт (₮)</option>
+                  <option value="хувь">Хувийн хөнгөлөлт (%)</option>
+                </select>
+              </label>
+              <label>Дүн<input type="number" id="azDun" min="1" placeholder="ж: 5000 эсвэл 10" required></label>
+              <label>Тайлбар<textarea id="azTailbar" rows="2" maxlength="200" placeholder="Картын товч тайлбар..."></textarea></label>
+              <label>Төлөв
+                <select id="azIdewh">
+                  <option value="1">Идэвхтэй (зарагдана)</option>
+                  <option value="0">Идэвхгүй (нуугдана)</option>
+                </select>
+              </label>
+              <div class="tohirgoo-tovchnuud">
+                <button type="button" id="adminBelegZarSave">Карт нэмэх</button>
+                <button type="button" id="adminBelegZarCancel" class="saaral" style="display:none;">Болих</button>
+              </div>
+            </form>
+            <h4>Зарагдахаар бүртгэлтэй бүтээгдэхүүнүүд (<span id="adminBelegZarToo">0</span>)</h4>
+            <div id="adminBelegZarList"></div>
+            <h4 style="margin-top:18px;">Бэлгийн код үүсгэх / устгах</h4>
+            <p class="tohirgoo-tailbar">Кодыг хэрэглэгчид «Бэлгийн карт» хуудас эсвэл профайлын таб дээр оруулж идэвхжүүлнэ. Төлбөр дээр автоматаар хасагдана. Худалдан авалтаас гараж буй кодууд (GIFT-...) мөн энд харагдана.</p>
+            <form id="adminBelegForm" class="admin-form" onsubmit="return false;">
+              <label>Бэлгийн код<input type="text" id="anBelegCode" maxlength="24" placeholder="ж: NOM-10, SHAREM25" required></label>
+              <label>Кодын төрөл
+                <select id="anBelegTurul">
+                  <option value="мөнгө">Мөнгөн дүнгийн хөнгөлөлт (₮)</option>
+                  <option value="хувь">Хувийн хөнгөлөлт (%)</option>
+                </select>
+              </label>
+              <label>Дүн<input type="number" id="anBelegDun" min="1" placeholder="ж: 5000 эсвэл 10" required></label>
+              <button type="button" id="adminBelegAdd">Код үүсгэх</button>
+            </form>
+            <h4>Идэвхтэй кодууд</h4>
+            <div id="adminBelegList"></div>
           </div>
         </div>
       </div>

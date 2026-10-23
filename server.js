@@ -433,12 +433,26 @@ const server = http.createServer(async (req, res) => {
   if (файлЗам.indexOf(ROOT) !== 0) { res.writeHead(403); return res.end("Хориотой"); }
   fs.readFile(файлЗам, (алдаа, өгөгдөл) => {
     if (алдаа) { res.writeHead(404); return res.end("Олдсонгүй"); }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(файлЗам).toLowerCase()] || "application/octet-stream" });
+    // Html/css/js файл дэвшилтэд тулдах (алдуу) дагалыг зогсоох (Cache-Control: no-store).
+    const т = path.extname(файлЗам).toLowerCase();
+    const кэшШ = (т === ".html" || т === ".css" || т === ".js") ? { "Cache-Control": "no-store" } : {};
+    res.writeHead(200, Object.assign({ "Content-Type": MIME[т] || "application/octet-stream" }, кэшШ));
     res.end(өгөгдөл);
   });
 });
 
 server.listen(PORT, () => {
   console.log("Номын Ертөнц сервер ажиллаж байна: http://localhost:" + PORT);
+  try {
+    const os = require("os");
+    const уг = os.networkInterfaces();
+    Object.keys(уг).forEach(нэр => {
+      (уг[нэр] || []).forEach(х => {
+        if (х.family === "IPv4" && !х.internal) {
+          console.log("Бусад төхөөрөмжөөс нээх (ийм Wi-Fi дээр): http://" + х.address + ":" + PORT);
+        }
+      });
+    });
+  } catch (e) {}
   console.log("Холбоо барих зурвасууд: " + MSG_FILE);
 });
