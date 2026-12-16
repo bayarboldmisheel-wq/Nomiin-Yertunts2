@@ -70,12 +70,6 @@ npm test
 3. Environment хувьсагчидд `DATABASE_URL`-д Neon-ийн connection string-ээ тавина. `NODE_ENV=production`, `NODE_VERSION=22` нь `render.yaml`-д бэлэн.
 4. Deploy дарахад `https://<service-name>.onrender.com` хаягаар HTTPS-ээр нийтлэгдэнэ. `/api/health` нь `{"ok":true,"storage":"postgres",...}` буцаавал сан зөв холбогдсон.
 
-**Үнэгүй vs байнгын онлайн:** Render-ийн үнэгүй web service 15 минут идэвхгүй байсны дараа унтарч, дараагийн хүсэлтэд ~1 минут сэргэдэг. Жинхэнэ тасралтгүй онлайн байлгахыг хүсвэл Render-ийн төлбөртэй instance (жишээ: Starter) ашиглана уу. Үнэгүй үед өгөгдөл Neon-д хадгалагдсан хэвээр байх бөгөөд эхний хүсэлт бага зэрэг удаан байна.
-
-### Өөр платформ
-
-`DATABASE_URL`, `NODE_ENV=production` орчны хувьсагчтай дурын Node.js 20/22 орчинд (Railway, Fly.io, VPS + Nginx HTTPS) `npm install && npm start`-ээр ажиллана. Сервер нь урд талын HTTPS проксины `X-Forwarded-Proto`/`X-Forwarded-Host` толгойг хүлээн авдаг.
-
 ## Бүтэц
 
 ```
