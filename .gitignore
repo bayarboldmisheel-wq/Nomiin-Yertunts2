@@ -1,0 +1,7 @@
+node_modules/
+data/n4-db.json
+data/n4-db.json.*
+.env
+.DS_Store
+Thumbs.db
+*.log
